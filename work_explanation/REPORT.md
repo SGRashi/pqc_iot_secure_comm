@@ -1,8 +1,6 @@
 # Post-Quantum Secure IoT Communication: Project Report
 
-**Team:** `<team name / members>`
-**Event:** Inter IIT InfoSec Internal Hackathon
-**Video:** `<link or demo_video.mp4>`
+**Video:** [▶️ Watch Demo](demo_video.mp4)
 
 This report is the written version of the 2-minute demo video. Each section matches one
 part of the video: a short **Narration** (what is said), an **Explanation** (what is

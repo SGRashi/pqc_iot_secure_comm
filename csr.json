@@ -193,7 +193,7 @@
         "config_cpu_human_name": "VexRiscv_Full",
         "config_cpu_nop": "nop",
         "config_main_ram_init": 1,
-        "config_identifier": "LiteX Simulation 2026-09-30 02:43:00",
+        "config_identifier": "LiteX Simulation 2026-09-30 15:31:26",
         "hw_preamble_crc": null,
         "eth_phy_no_reset": null,
         "rom_boot_address": 1073741824,

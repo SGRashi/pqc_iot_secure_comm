@@ -2,14 +2,14 @@
 
 [server] <- HELLO from 192.168.1.50:6000
     algorithm: ML-KEM-768 (FIPS 203)
-    client public key (1184 bytes): c19b2ed2b00e414569020c522ab20322f67a71fb88b948bdbd4aab2cc02281b4...
+    client public key (1184 bytes): f9811cf824091d91bbfae101e7b4c661b52ffee92ff6a39c7817183b5c749663...
 [server] -> CT sent
-    ciphertext (1088 bytes): 83968d901fe1c8dd0a58ee3eab8e0a335f243042ad3e5336700396149196fa79...
-    shared secret (32 bytes): 1ffbe09d4a6b137b2871b358e7f22a1088d1b285ed2cd20d20a04270a945d6eb
+    ciphertext (1088 bytes): 175ec91c62797be02bd3949ebc39df2201c51a941dc54fa729771ecbd26559e2...
+    shared secret (32 bytes): 26f14e69d4fcfdec425ca10a5630f2c918feba6c5af0d967aaf0bad73a2be2de
 
-[server] <- DATA (39 bytes encrypted)
-    IV (12 bytes): 673f2bc7b23f02372c3ea0bb
-    tag (16 bytes): f273f10c6d5605307fc1a3196b5b6cbb
-    ciphertext (39 bytes): 1fabc7cce02eba85d92107ab0f5368e229c0d38ae3c011d519f23cee530dc805...
-    decrypted + authenticated: "Temp=27.5C,Humidity=61% (IoT sensor #7)"
+[server] <- DATA (22 bytes encrypted)
+    IV (12 bytes): 9bd3ae6e8b15d586fa1dddbe
+    tag (16 bytes): d03f5cc5cf17aaedde5684fe5f5c6fee
+    ciphertext (22 bytes): 75118825b87c9b2925133cf5f14020938eb3dc5776f0
+    decrypted + authenticated: "My Password is 1234567"
 [server] -> ACK sent
