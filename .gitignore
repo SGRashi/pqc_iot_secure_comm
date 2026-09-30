@@ -23,3 +23,10 @@ env/
 
 # Documentation screenshots
 /logs/docs/*.png
+
+/pqc_server
+/server.log
+/client.log
+/demo
+/demo.bin
+/build/
