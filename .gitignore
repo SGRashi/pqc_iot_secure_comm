@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Compiled files
+*.o
+*.a
+*.so
+
+# Secrets
+*.key
+*.pem
+*.crt
+.env
+
+# Documentation screenshots
+/logs/docs/*.png
