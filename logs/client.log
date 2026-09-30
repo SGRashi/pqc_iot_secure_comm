@@ -4,7 +4,7 @@ INFO:SoC:      / /__/ / __/ -_)>  <
 INFO:SoC:     /____/_/\__/\__/_/|_|  
 INFO:SoC:  Build your hardware, easily!
 INFO:SoC:--------------------------------------------------------------------------------
-INFO:SoC:Creating SoC... (2026-09-29 20:54:10)
+INFO:SoC:Creating SoC... (2026-09-30 15:31:26)
 INFO:SoC:--------------------------------------------------------------------------------
 INFO:SoC:FPGA device : SIM.
 INFO:SoC:System clock: 1.000MHz.
@@ -56,7 +56,7 @@ INFO:SoC:      / /__/ / __/ -_)>  <
 INFO:SoC:     /____/_/\__/\__/_/|_|  
 INFO:SoC:  Build your hardware, easily!
 INFO:SoC:--------------------------------------------------------------------------------
-INFO:SoC:Creating SoC... (2026-09-29 20:54:10)
+INFO:SoC:Creating SoC... (2026-09-30 15:31:26)
 INFO:SoC:--------------------------------------------------------------------------------
 INFO:SoC:FPGA device : SIM.
 INFO:SoC:System clock: 1.000MHz.
@@ -295,17 +295,17 @@ Legend:
   [BB:NAME]: Blackbox instance (verilog Instance).
 
 INFO:SoC:--------------------------------------------------------------------------------
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/libc'
-rm -f -r /home/saanvi/pqc_workspace/build/sim/software/include/../picolibc_src
-cp -a /home/saanvi/pqc_workspace/pythondata-software-picolibc/pythondata_software_picolibc/data /home/saanvi/pqc_workspace/build/sim/software/include/../picolibc_src
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libc'
+rm -f -r /home/saanvi/pqc_iot_secure_comm/build/sim/software/include/../picolibc_src
+cp -a /home/saanvi/pqc_workspace/pythondata-software-picolibc/pythondata_software_picolibc/data /home/saanvi/pqc_iot_secure_comm/build/sim/software/include/../picolibc_src
 if [ -d "/home/saanvi/pqc_workspace/litex/litex/soc/software/libc/riscv" ]; then \
-	cp /home/saanvi/pqc_workspace/litex/litex/soc/software/libc/riscv/* /home/saanvi/pqc_workspace/build/sim/software/include/../picolibc_src/libc/machine/riscv/ ;\
+	cp /home/saanvi/pqc_workspace/litex/litex/soc/software/libc/riscv/* /home/saanvi/pqc_iot_secure_comm/build/sim/software/include/../picolibc_src/libc/machine/riscv/ ;\
 fi
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/libc'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/libcompiler_rt'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libc'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libcompiler_rt'
 make: Nothing to be done for 'all'.
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/libcompiler_rt'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/libbase'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libcompiler_rt'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libbase'
  CC       console.o
  CC       timeout.o
  CC       system.o
@@ -313,64 +313,64 @@ make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/libbase'
  CC       uart.o
  CC       startup.o
  CC       spiflash.o
- CC       isr.o
- CC       hyperram.o
  CC       i2c.o
+ CC       hyperram.o
+ CC       isr.o
  AR       libbase.a
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/libbase'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/libfatfs'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libbase'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libfatfs'
 make: Nothing to be done for 'all'.
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/libfatfs'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/liblitespi'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libfatfs'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/liblitespi'
  CC       spiflash.o
  CC       spiram.o
  AR       liblitespi.a
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/liblitespi'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/liblitedram'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/liblitespi'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/liblitedram'
  CC       sdram.o
  CC       bist.o
  CC       sdram_dbg.o
- CC       sdram_spd.o
  CC       utils.o
  CC       accessors.o
+ CC       sdram_spd.o
  AR       liblitedram.a
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/liblitedram'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/libliteeth'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/liblitedram'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libliteeth'
  CC       udp.o
  CC       tftp.o
  CC       mdio.o
  CC       dhcp.o
  AR       libliteeth.a
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/libliteeth'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/liblitesdcard'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/libliteeth'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/liblitesdcard'
  CC       sdcard.o
  CC       spisdcard.o
  AR       liblitesdcard.a
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/liblitesdcard'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/liblitesata'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/liblitesdcard'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/liblitesata'
  CC       sata.o
  AR       liblitesata.a
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/liblitesata'
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/software/bios'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/liblitesata'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/bios'
  CC       boot.o
  CC       cmd_bios.o
  CC       cmd_mem.o
- CC       cmd_boot.o
  CC       cmd_i2c.o
+ CC       cmd_boot.o
  CC       cmd_spiflash.o
  CC       cmd_litedram.o
- CC       cmd_liteeth.o
  CC       cmd_litesdcard.o
- CC       cmd_litesata.o
+ CC       cmd_liteeth.o
  CC       sim_debug.o
  CC       main.o
+ CC       cmd_litesata.o
  CC       bios.elf
 /usr/lib/gcc/riscv64-unknown-elf/14.2.0/../../../riscv64-unknown-elf/bin/ld: warning: bios.elf has a LOAD segment with RWX permissions
 chmod -x bios.elf
  OBJCOPY  bios.bin
 chmod -x bios.bin
 python3 -m litex.soc.software.crcfbigen bios.bin --little
-python3 -m litex.soc.software.memusage  bios.elf /home/saanvi/pqc_workspace/build/sim/software/bios/../include/generated/regions.ld riscv64-unknown-elf
+python3 -m litex.soc.software.memusage  bios.elf /home/saanvi/pqc_iot_secure_comm/build/sim/software/bios/../include/generated/regions.ld riscv64-unknown-elf
 
 ROM usage: 33.70KiB 	(26.33%)
 SRAM usage: 3.07KiB 	(0.60%)
@@ -378,77 +378,77 @@ SRAM usage: 3.07KiB 	(0.60%)
   .bss: 3.05KiB
   stack margin: 508.93KiB
 
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/software/bios'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/software/bios'
 INFO:SoC:Initializing ROM rom with contents (Size: 0x86d4).
 INFO:SoC:Auto-Resizing ROM rom from 0x20000 to 0x86d4.
-make: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware'
+make: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware'
 mkdir -p modules
 make -C modules -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/Makefile
-make[1]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules'
+make[1]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules'
 mkdir -p xgmii_ethernet
 make MOD=xgmii_ethernet -C xgmii_ethernet -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/xgmii_ethernet/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/xgmii_ethernet'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/xgmii_ethernet'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/xgmii_ethernet'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/xgmii_ethernet'
 cp xgmii_ethernet/xgmii_ethernet.so xgmii_ethernet.so
 mkdir -p ethernet
 make MOD=ethernet -C ethernet -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/ethernet/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/ethernet'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/ethernet'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/ethernet'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/ethernet'
 cp ethernet/ethernet.so ethernet.so
 mkdir -p serial2console
 make MOD=serial2console -C serial2console -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/serial2console/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/serial2console'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/serial2console'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/serial2console'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/serial2console'
 cp serial2console/serial2console.so serial2console.so
 mkdir -p serial2tcp
 make MOD=serial2tcp -C serial2tcp -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/serial2tcp/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/serial2tcp'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/serial2tcp'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/serial2tcp'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/serial2tcp'
 cp serial2tcp/serial2tcp.so serial2tcp.so
 mkdir -p clocker
 make MOD=clocker -C clocker -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/clocker/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/clocker'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/clocker'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/clocker'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/clocker'
 cp clocker/clocker.so clocker.so
 mkdir -p sim_perf
 make MOD=sim_perf -C sim_perf -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/sim_perf/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/sim_perf'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/sim_perf'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/sim_perf'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/sim_perf'
 cp sim_perf/sim_perf.so sim_perf.so
 mkdir -p spdeeprom
 make MOD=spdeeprom -C spdeeprom -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/spdeeprom/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/spdeeprom'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/spdeeprom'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/spdeeprom'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/spdeeprom'
 cp spdeeprom/spdeeprom.so spdeeprom.so
 mkdir -p gmii_ethernet
 make MOD=gmii_ethernet -C gmii_ethernet -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/gmii_ethernet/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/gmii_ethernet'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/gmii_ethernet'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/gmii_ethernet'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/gmii_ethernet'
 cp gmii_ethernet/gmii_ethernet.so gmii_ethernet.so
 mkdir -p jtagremote
 make MOD=jtagremote -C jtagremote -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/jtagremote/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/jtagremote'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/jtagremote'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/jtagremote'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/jtagremote'
 cp jtagremote/jtagremote.so jtagremote.so
 mkdir -p qemu_axi
 make MOD=qemu_axi -C qemu_axi -f /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules/qemu_axi/Makefile
-make[2]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/qemu_axi'
+make[2]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/qemu_axi'
 make[2]: Nothing to be done for 'all'.
-make[2]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules/qemu_axi'
+make[2]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules/qemu_axi'
 cp qemu_axi/qemu_axi.so qemu_axi.so
-make[1]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/modules'
-mkdir -p /home/saanvi/pqc_workspace/build/sim/gateware/obj_dir
-cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_workspace/build/sim/gateware/obj_dir/libdylib.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/libdylib.c
-cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_workspace/build/sim/gateware/obj_dir/modules.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules.c
+make[1]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/modules'
+mkdir -p /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir
+cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir/libdylib.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/libdylib.c
+cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir/modules.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules.c
 In file included from /usr/include/string.h:580,
                  from /home/saanvi/pqc_workspace/litex/litex/build/sim/core/modules.c:5:
 In function ‘strcat’,
@@ -457,10 +457,10 @@ In function ‘strcat’,
 /usr/include/x86_64-linux-gnu/bits/string_fortified.h:152:10: warning: ‘__builtin___strcat_chk’ accessing 4097 or more bytes at offsets 0 and 4096 may overlap 1 byte at offset 4096 [-Wrestrict]
   152 |   return __builtin___strcat_chk (__dest, __src, __glibc_objsize (__dest));
       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_workspace/build/sim/gateware/obj_dir/pads.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/pads.c
-cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_workspace/build/sim/gateware/obj_dir/parse.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/parse.c
-cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_workspace/build/sim/gateware/obj_dir/sim.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/sim.c
-verilator -Wno-fatal -O3 --cc /home/saanvi/pqc_workspace/pythondata-cpu-vexriscv/pythondata_cpu_vexriscv/verilog/VexRiscv_Full.v --cc /home/saanvi/pqc_workspace/build/sim/gateware/sim.v  --top-module sim --exe \
+cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir/pads.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/pads.c
+cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir/parse.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/parse.c
+cc -c -ggdb -Wall -O3    -o /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir/sim.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/sim.c
+verilator -Wno-fatal -O3 --cc /home/saanvi/pqc_workspace/pythondata-cpu-vexriscv/pythondata_cpu_vexriscv/verilog/VexRiscv_Full.v --cc /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v  --top-module sim --exe \
 	-DPRINTF_COND=0 \
 	sim_init.cpp /home/saanvi/pqc_workspace/litex/litex/build/sim/core/veril.cpp  libdylib.o modules.o pads.o parse.o sim.o \
 	--top-module sim \
@@ -482,51 +482,51 @@ verilator -Wno-fatal -O3 --cc /home/saanvi/pqc_workspace/pythondata-cpu-vexriscv
 	-Wno-CASEINCOMPLETE \
 	 \
 	--relative-includes 
-%Warning-UNOPTFLAT: /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:828:15: Signal unoptimizable: Circular combinational logic: 'sim.ethmac_tx_padding_source_valid'
-                                                                              : ... note: In instance 'sim'
+%Warning-UNOPTFLAT: /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:828:15: Signal unoptimizable: Circular combinational logic: 'sim.ethmac_tx_padding_source_valid'
+                                                                                    : ... note: In instance 'sim'
   828 | reg           ethmac_tx_padding_source_valid = 1'd0;
       |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                     ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=5.032
                     ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:828:15:      Example path: sim.ethmac_tx_padding_source_valid
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:1790:1:      Example path: ALWAYS
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:802:15:      Example path: sim.ethmac_tx_gap_sink_ready
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:1638:1:      Example path: ALWAYS
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:828:15:      Example path: sim.ethmac_tx_padding_source_valid
-%Warning-UNOPTFLAT: /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:516:15: Signal unoptimizable: Circular combinational logic: 'sim.ethmac_reader_packet_enable'
-                                                                              : ... note: In instance 'sim'
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:828:15:      Example path: sim.ethmac_tx_padding_source_valid
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:1790:1:      Example path: ALWAYS
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:802:15:      Example path: sim.ethmac_tx_gap_sink_ready
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:1638:1:      Example path: ALWAYS
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:828:15:      Example path: sim.ethmac_tx_padding_source_valid
+%Warning-UNOPTFLAT: /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:516:15: Signal unoptimizable: Circular combinational logic: 'sim.ethmac_reader_packet_enable'
+                                                                                    : ... note: In instance 'sim'
   516 | reg           ethmac_reader_packet_enable = 1'd0;
       |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:516:15:      Example path: sim.ethmac_reader_packet_enable
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:514:15:      Example path: sim.ethmac_reader_packet_direct_read
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:2305:40:      Example path: ASSIGNW
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:521:15:      Example path: sim.ethmac_reader_packet_sink_ready
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
-%Warning-UNOPTFLAT: /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:519:15: Signal unoptimizable: Circular combinational logic: 'sim.ethmac_reader_packet_sink_last'
-                                                                              : ... note: In instance 'sim'
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:516:15:      Example path: sim.ethmac_reader_packet_enable
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:514:15:      Example path: sim.ethmac_reader_packet_direct_read
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:2305:40:      Example path: ASSIGNW
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:521:15:      Example path: sim.ethmac_reader_packet_sink_ready
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:519:15: Signal unoptimizable: Circular combinational logic: 'sim.ethmac_reader_packet_sink_last'
+                                                                                    : ... note: In instance 'sim'
   519 | reg           ethmac_reader_packet_sink_last = 1'd0;
       |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:519:15:      Example path: sim.ethmac_reader_packet_sink_last
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:514:15:      Example path: sim.ethmac_reader_packet_direct_read
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:2305:40:      Example path: ASSIGNW
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:521:15:      Example path: sim.ethmac_reader_packet_sink_ready
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
-%Warning-UNOPTFLAT: /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:521:15: Signal unoptimizable: Circular combinational logic: 'sim.ethmac_reader_packet_sink_ready'
-                                                                              : ... note: In instance 'sim'
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:519:15:      Example path: sim.ethmac_reader_packet_sink_last
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:514:15:      Example path: sim.ethmac_reader_packet_direct_read
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:2305:40:      Example path: ASSIGNW
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:521:15:      Example path: sim.ethmac_reader_packet_sink_ready
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
+%Warning-UNOPTFLAT: /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:521:15: Signal unoptimizable: Circular combinational logic: 'sim.ethmac_reader_packet_sink_ready'
+                                                                                    : ... note: In instance 'sim'
   521 | wire          ethmac_reader_packet_sink_ready;
       |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:521:15:      Example path: sim.ethmac_reader_packet_sink_ready
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:514:15:      Example path: sim.ethmac_reader_packet_direct_read
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:2305:40:      Example path: ASSIGNW
-                    /home/saanvi/pqc_workspace/build/sim/gateware/sim.v:521:15:      Example path: sim.ethmac_reader_packet_sink_ready
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:521:15:      Example path: sim.ethmac_reader_packet_sink_ready
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:2307:1:      Example path: ALWAYS
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:514:15:      Example path: sim.ethmac_reader_packet_direct_read
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:2305:40:      Example path: ASSIGNW
+                    /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/sim.v:521:15:      Example path: sim.ethmac_reader_packet_sink_ready
 - V e r i l a t i o n   R e p o r t: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
-- Verilator: Built from 0.922 MB sources in 5 modules, into 0.776 MB in 21 C++ files needing 0.000 MB
-- Verilator: Walltime 0.216 s (elab=0.032, cvt=0.110, bld=0.000); cpu 0.213 s on 1 threads; alloced 24.805 MB
-make -j -C /home/saanvi/pqc_workspace/build/sim/gateware/obj_dir -f Vsim.mk Vsim
-make[1]: Entering directory '/home/saanvi/pqc_workspace/build/sim/gateware/obj_dir'
+- Verilator: Built from 0.923 MB sources in 5 modules, into 0.776 MB in 21 C++ files needing 0.000 MB
+- Verilator: Walltime 0.170 s (elab=0.026, cvt=0.096, bld=0.000); cpu 0.169 s on 1 threads; alloced 24.809 MB
+make -j -C /home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir -f Vsim.mk Vsim
+make[1]: Entering directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir'
 g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -ggdb -Wall -O3    -I/home/saanvi/pqc_workspace/litex/litex/build/sim/core   -Os  -c -o veril.o /home/saanvi/pqc_workspace/litex/litex/build/sim/core/veril.cpp
 g++  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -ggdb -Wall -O3    -I/home/saanvi/pqc_workspace/litex/litex/build/sim/core   -Os  -c -o sim_init.o ../sim_init.cpp
 g++ -Os  -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -ggdb -Wall -O3    -I/home/saanvi/pqc_workspace/litex/litex/build/sim/core   -c -o verilated.o /usr/share/verilator/include/verilated.cpp
@@ -558,18 +558,18 @@ g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vl
 g++   -I.  -MMD -I/usr/share/verilator/include -I/usr/share/verilator/include/vltstd -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -faligned-new -fcf-protection=none -Wno-bool-operation -Wno-shadow -Wno-sign-compare -Wno-tautological-compare -Wno-uninitialized -Wno-unused-but-set-parameter -Wno-unused-but-set-variable -Wno-unused-parameter -Wno-unused-variable    -ggdb -Wall -O3    -I/home/saanvi/pqc_workspace/litex/litex/build/sim/core   -include Vsim__pch.h.slow -c -o Vsim__Syms.o Vsim__Syms.cpp
 g++    veril.o sim_init.o verilated.o verilated_dpi.o verilated_threads.o Vsim__ALL.a   libdylib.o modules.o pads.o parse.o sim.o -lpthread -Wl,--no-as-needed -ljson-c -lz -lm -lstdc++ -Wl,--no-as-needed -ldl -levent  -pthread -lpthread -latomic   -o Vsim
 rm Vsim__ALL.verilator_deplist.tmp
-make[1]: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware/obj_dir'
-make: Leaving directory '/home/saanvi/pqc_workspace/build/sim/gateware'
+make[1]: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware/obj_dir'
+make: Leaving directory '/home/saanvi/pqc_iot_secure_comm/build/sim/gateware'
 
-[jtagremote] loaded (0x61e5a318c060)
+[jtagremote] loaded (0x5fefb30a8060)
 [clocker] loaded
-[xgmii_ethernet] loaded (0x61e5a318c060)
+[xgmii_ethernet] loaded (0x5fefb30a8060)
 [spdeeprom] loaded (addr = 0x0)
-[ethernet] loaded (0x61e5a318c060)
-[qemu_axi] loaded (0x61e5a318c060)
-[serial2tcp] loaded (0x61e5a318c060)
-[serial2console] loaded (0x61e5a318c060)
-[gmii_ethernet] loaded (0x61e5a318c060)
+[ethernet] loaded (0x5fefb30a8060)
+[qemu_axi] loaded (0x5fefb30a8060)
+[serial2tcp] loaded (0x5fefb30a8060)
+[serial2console] loaded (0x5fefb30a8060)
+[gmii_ethernet] loaded (0x5fefb30a8060)
 MDEBUG: Save time: -1, load_time: 0
 [clocker] sys_clk: freq_hz=1000000, phase_deg=0
 
@@ -582,8 +582,8 @@ MDEBUG: Save time: -1, load_time: 0
  (c) Copyright 2012-2026 Enjoy-Digital
  (c) Copyright 2007-2015 M-Labs
 
- BIOS built on Sep 29 2026 20:54:13
- BIOS CRC passed (4faed493)
+ BIOS built on Sep 30 2026 15:31:28
+ BIOS CRC passed (af823dbc)
 
  LiteX git sha1: fad9b3759
 
@@ -607,148 +607,7 @@ Timeout
 
 --============== [1mLiftoff![0m ==============--
 
-LiteX minimal demo app built Sep 29 2026 20:46:27
-
-Available commands:
-help               - Show this command
-reboot             - Reboot CPU
-donut              - Spinning Donut demo
-helloc             - Hello C
-[92;1mlitex-demo-app[0m> hello
-[92;1mlitex-demo-app[0m> helloc
-Hello C demo...
-
-=== [PQC IoT Secure Communication Demo] ===
-
-[1/4] Generating ML-KEM-768 Keys...
-      -> Public Key: 1184 bytes
-[2/4] Encapsulating Shared Secret...
-      -> Ciphertext: 1088 bytes
-[3/4] Decapsulating Shared Secret...
-      Client SS: 92351af60298c7fda634be58a44e3e358953b9a56a2f43a1b1daf06e75cd1df8
-      Server SS: 92351af60298c7fda634be58a44e3e358953b9a56a2f43a1b1daf06e75cd1df8
-[4/4] SUCCESS: PQC Shared Secrets Match!
-
-[MSG] AES-256-GCM secure message
-      Plaintext : Temp=27.5C,Humidity=61% (IoT sensor #7)
-      IV        : e65e4661acf18acafce90399
-      Ciphertext: 64705b237616e6d57ab7ed3aa8b248baa715bfba6f7c991608fad60a5de4f7c7b54dd4631812f84a
-      Auth tag  : 6c978c2bcd138e2019ea7f28b8d3a059
-      Decrypted : Temp=27.5C,Humidity=61% (IoT sensor #7)
-[MSG] SUCCESS: message decrypted and authenticated
-
-===========================================
-[92;1mlitex-demo-app[0m> help
-
-LiteX minimal demo app built Sep 29 2026 20:46:27
-
-Available commands:
-help               - Show this command
-reboot             - Reboot CPU
-donut              - Spinning Donut demo
-helloc             - Hello C
-[92;1mlitex-demo-app[0m> donut
-Donut demo...
-
-                                                                               
-                                                                               
-                                                                               
-                                 $@@$$@@$$$@@$                                 
-                             $$$$$###########$$$$$                             
-                           $####**!!!!!!!!!!!**###$$                           
-                         ####**!===============!**####                         
-                       *##**!!!===;::::::::;;===!!!*###*                       
-                      !****!!===;:~--,,.,,-~~:;===!!*****                      
-                     =****!!==;;:-,........,--:;;=!!!****=                     
-                     !***!!!==;:--...........-~:;=!!!!***!                     
-                     !***!!!=;;:-,..       ..,-:;==!!!**!!                     
-                    ;!!**!!!==;:-,.         ~;==!!!!**!!!=:                    
-                     =!!!****!*!!!==       =!!********!!!=                     
-                     ;=!!!*****#*#####***########****!!==;                     
-                     -;=!!****####$$$$$@@@$$$$###****!!=;-                     
-                      ~:=!!****###$$$$@@@@$$$$###**!!==;-                      
-                       ,:;=!!**####$$$$$$$$$####**!!=;:-                       
-                         -:;=!!!**###########**!!!=;:-                         
-                           -:;;==!!!*******!!!==;::-                           
-                             .-~::;;=======;;::~-.                             
-                                 ..,,-----,,,.                                 
-[23A
-                                                                               
-                                                                               
-                                                                               
-                                  @@@$$@$$$@@$                                 
-                             $$$$$###########$$$$$                             
-                           #####**!!!!!!!!!!!**###$$#                          
-                         ####**!==!==========!!!**####                         
-                        ###*!!!!==;;:::::::;;=!!!!!**##*                       
-                       ****!!!!=::~--,,.,,-~~;;=!=!!*****                      
-                      ****!!==;;:-,.........,~:;==!!!****!                     
-                     =***!!!!=;:~,...........-~:;=!!!!***!                     
-                     !!**!!!=;;:-,..       ..,-:;==!!!**!!=                    
-                     =!!*!!!==;:~,.         ~;==!!!!**!!!=;                    
-                     ;!!!****!***!==       ;!!!!******!!!=:                    
-                     :=!!!*****#######***######******!!!=;                     
-                      ;=!!***####$$$$$$@$$$$$###*****!!=;:                     
-                       :==!!***##$$$$@@@@@$$$###***!!!=;~                      
-                        ~;=!!**#####$$$$$$$###****!!==;-                       
-                         ,:;=!!!*!*#########!**!!!=;;~.                        
-                           -~:;==!!!*******!!!==;;:~.                          
-                              ,-::;;=======;;;:~-,                             
-                                 ..,,------,,.                                 
-[23A
-                                                                               
-                                                                               
-                                                                               
-                                  $@@$$$$$$@@@                                 
-                              $$$$$##########$$$$$                             
-                           #####**!!!!!!!!!!!**###$$$                          
-                         *###**!!=!=======!==!!!**#####                        
-                        *#***!!!!=;;:::::::;====!!**####                       
-                       ****!!!=;;~~--,,.,,-~:;;==!!******                      
-                      !***!!==;;:-,,........,~:;;==!!*****                     
-                      !**!!!==;:~,...........-~:;=!!!!****=                    
-                     =!!*!!!=;;:~,..       ..,~:;==!!!***!=                    
-                     =!!*!!!==;:~-.         ~:;==!!!!*!!!!=                    
-                     ;=!!*****!***!=       ;=!!!**!***!!!=;                    
-                      ;=!!****########*!**###********!!!==:                    
-                      :;!!***####$$$$@@$$$$$####****!!!==:                     
-                       ~;=!!*####$$$$@@@@$$$###****!!!=;:                      
-                        -;=!!***####$$$$$$$####***!!==:~                       
-                         ,~:=!!!***#######*#***!!!=;:~-                        
-                           ,~:;==!!!*******!!!==;;:~-                          
-                              .-::;;=======;;;:~~,                             
-                                  .,,-------,..                                
-[23A
-                                                                               
-                                                                               
-                                                                               
-                                  $@$@$@$$$@@@                                 
-                              $$$$$##########$$$$$$                            
-                            ####**!!!!!!!!!!!**####$$                          
-                          ###**!!=!====;=;=!=!!!**#####                        
-                        !****!!!==;;::::~::;=;=!!!***###*                      
-                       !***!!!==;:~--,,.,,-~:;;==!!***##**                     
-                      =***!!!=;;~--,........-~:;==!!!*****                     
-                      !**!!!==;:~,...........,~:;=!!!*****!                    
-                      !!*!!!==;:~,..       ..,-:;==!!!***!!                    
-                     :!!!!!!!=;:~=.         -:;=!!!!!!!!!!=                    
-                      =!!*********!=       ;=!!!!****!!!!=;                    
-                      ;=!!***##########!*************!!!==;                    
-                      -;!!****##$$$$@@@$$$$####*****!!!==:-                    
-                       ~;=!!*####$$$$@@@$$$$###***!!!!=;;~                     
-                        -:=!!***###$$$$$$$####****!!!=;~,                      
-                          -;;=!!**######*#*#***!!!=;;:-                        
-                            ~:;==!!!!*!!*!*!!!!==;;:-                          
-                              .-::;;=======;;;::~-.                            
-                                  ..,--~-----..                                
-[92;1mlitex-demo-app[0m> 
-[92;1mlitex-demo-app[0m> 
-[92;1mlitex-demo-app[0m> 
-[92;1mlitex-demo-app[0m> 
-[92;1mlitex-demo-app[0m> 
-[92;1mlitex-demo-app[0m> help
-
-LiteX minimal demo app built Sep 29 2026 20:46:27
+LiteX minimal demo app built Sep 30 2026 00:05:58
 
 Available commands:
 help               - Show this command
@@ -764,17 +623,18 @@ Timeout
 [net] server MAC resolved
 [1/4] Generating ML-KEM-768 key pair...
 [net] -> HELLO sent (algorithm: ML-KEM-768, FIPS 203)
-      public key (1184 bytes): c19b2ed2b00e414569020c522ab20322f67a71fb88b948bdbd4aab2cc02281b4...
+      public key (1184 bytes): f9811cf824091d91bbfae101e7b4c661b52ffee92ff6a39c7817183b5c749663...
 [2/4] Waiting for server ciphertext...
 [net] <- CT received
-      ciphertext (1088 bytes): 83968d901fe1c8dd0a58ee3eab8e0a335f243042ad3e5336700396149196fa79...
+      ciphertext (1088 bytes): 175ec91c62797be02bd3949ebc39df2201c51a941dc54fa729771ecbd26559e2...
 [3/4] Decapsulating shared secret...
-      shared secret (32 bytes): 1ffbe09d4a6b137b2871b358e7f22a1088d1b285ed2cd20d20a04270a945d6eb
+      shared secret (32 bytes): 26f14e69d4fcfdec425ca10a5630f2c918feba6c5af0d967aaf0bad73a2be2de
 [4/4] Encrypting message with AES-256-GCM...
-      plaintext: Temp=27.5C,Humidity=61% (IoT sensor #7)
-      ciphertext (39 bytes): 1fabc7cce02eba85d92107ab0f5368e229c0d38ae3c011d519f23cee530dc805...
+      plaintext: My Password is 1234567
+      ciphertext (22 bytes): 75118825b87c9b2925133cf5f14020938eb3dc5776f0
 [net] -> DATA sent
 [net] <- ACK: server decrypted and authenticated the message
 SUCCESS: PQC key exchange + encrypted message complete
 ===========================================================
 [92;1mlitex-demo-app[0m> 
+[sim] sys_clk=1.000MHz, simulated=108.205s, elapsed=46.923s, performance=2.306x realtime, stop=SIGINT

@@ -74,9 +74,7 @@ and build it:
 ```bash
 cd $SIM && source litex-env/bin/activate
 
-litex_sim --csr-json csr.json --cpu-type=vexriscv --cpu-variant=full \
-  --integrated-main-ram-size=0x06400000 --integrated-sram-size=0x80000 \
-  --with-ethernet --local-ip 192.168.1.50 --remote-ip 192.168.1.100
+litex_sim --csr-json csr.json --cpu-type=vexriscv --cpu-variant=full --integrated-main-ram-size=0x06400000 --integrated-sram-size=0x80000 --with-ethernet --local-ip 192.168.1.50 --remote-ip 192.168.1.100 --ram-init=demo/demo.bin 2>&1 | tee client.log
 
 DEMO=$(python3 -c "import litex, os; print(os.path.join(os.path.dirname(litex.__file__), 'soc/software/demo'))")
 cp $REPO/firmware/* "$DEMO"/
@@ -116,10 +114,7 @@ cd $REPO
 
 ```bash
 cd $SIM && source litex-env/bin/activate
-litex_sim --csr-json csr.json --cpu-type=vexriscv --cpu-variant=full \
-  --integrated-main-ram-size=0x06400000 --integrated-sram-size=0x80000 \
-  --with-ethernet --local-ip 192.168.1.50 --remote-ip 192.168.1.100 \
-  --ram-init=demo/demo.bin 2>&1 | tee $REPO/logs/client.log
+litex_sim --csr-json csr.json --cpu-type=vexriscv --cpu-variant=full --integrated-main-ram-size=0x06400000 --integrated-sram-size=0x80000 --with-ethernet --local-ip 192.168.1.50 --remote-ip 192.168.1.100 --ram-init=demo/demo.bin 2>&1 | tee client.litex_sim --csr-json csr.json --cpu-type=vexriscv --cpu-variant=full --integrated-main-ram-size=0x06400000 --integrated-sram-size=0x80000 --with-ethernet --local-ip 192.168.1.50 --remote-ip 192.168.1.100 --ram-init=demo/demo.bin 2>&1 | tee $REPO/logs/client.log
 ```
 
 When the `litex-demo-app>` prompt appears in Terminal 3, type:
