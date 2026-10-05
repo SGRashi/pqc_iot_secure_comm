@@ -32,3 +32,12 @@ env/
 /build/
 /activate
 
+
+# build products (rebuilt by scripts/make_bins.sh)
+bin/*/demo.elf
+bin/*/build.log
+bin/*/wolf_dtls_server
+bin/pqc/pqc_server
+
+# throwaway ML-DSA test certificates for the DTLS demo
+!stretch/dtls/certs/*.pem
