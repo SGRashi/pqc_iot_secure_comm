@@ -32,3 +32,9 @@ env/
 /build/
 /activate
 
+
+bin/*/demo.elf
+bin/*/build.log
+bin/*/wolf_dtls_server
+bin/pqc/pqc_server
+!stretch/dtls/certs/*.pem

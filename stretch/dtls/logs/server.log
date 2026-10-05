@@ -1,0 +1,5 @@
+Using Post-Quantum KEM: ML_KEM_768
+SSL version is DTLSv1.3
+SSL cipher suite is TLS_AES_256_GCM_SHA384
+SSL curve name is ML_KEM_768
+Client message: My Password is 1234567

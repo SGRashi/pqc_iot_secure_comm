@@ -1,0 +1,15 @@
+[server] listening on UDP 5000 (ML-KEM-768 + AES-256-GCM)
+
+[server] <- HELLO from 192.168.1.50:6000
+    algorithm: ML-KEM-768 (FIPS 203)
+    client public key (1184 bytes): 268849b6f92c1e30c67453af67b607e17598c85bb25a411e3b94150080a52ce2...
+[server] -> CT sent
+    ciphertext (1088 bytes): 0fca284e1524eb07d2fe7600d0a89992dccd5afe8f3fb4ec7280b567bc2ac001...
+    shared secret (32 bytes): 71af2fb12a771f901f8ac7e1dd65f4aa17b82d950d81e8a180ec347501ad9516
+
+[server] <- DATA (22 bytes encrypted)
+    IV (12 bytes): 7913fe6d480fff6a4162447c
+    tag (16 bytes): aa8ed64af6a70105400cb6071ede86c0
+    ciphertext (22 bytes): d7e413c9f4c78056a0be58169195c4994871070ebdb2
+    decrypted + authenticated: "My Password is 1234567"
+[server] -> ACK sent
