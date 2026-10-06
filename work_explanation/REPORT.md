@@ -31,12 +31,19 @@ chip with no operating system.
 | Transport | UDP over a virtual Ethernet link (`tap0`) |
 | Evidence | Packet capture (`tcpdump`, viewed in Wireshark) and console logs |
 
+This report covers **two demos** that run on the same simulated chip and the same virtual network cable:
+
+| Demo | Firmware command | What it is | Described in |
+|------|------------------|------------|--------------|
+| **pqc** (MVP) | `pqcnet` | ML-KEM-768 key exchange over a small custom UDP protocol, then an AES-256-GCM encrypted message | Sections 1 to 5 |
+| **dtls** (stretch goal) | `dtlsnet` | A standard **DTLS 1.3** handshake with ML-KEM-768 key exchange and **ML-DSA** mutual authentication, then an encrypted message | Sections 6 and 7 |
+
 **Figure :** the three terminals side by side.
 
 ![Figure 1: Terminal 1](../logs/docs/terminal1.png)
 ![Figure 1: Terminal 2](../logs/docs/terminal2.png)
 ![Figure 1: Terminal 3](../logs/docs/terminal3.png)
-
+![Figure 1: Script](../logs/docs/terminal_script.png)
 ---
 
 ## 2. System setup
@@ -233,29 +240,368 @@ The captured sizes (1184 and 1088) match only ML-KEM-768.
 
 ---
 
-## 6. Security summary
+---
 
-| Property | How it is achieved |
-|----------|--------------------|
-| Quantum-resistant key exchange | ML-KEM-768 (lattice-based, FIPS 203) |
-| Confidentiality of the message | AES-256-GCM using the ML-KEM shared secret as the key |
-| Integrity and authenticity of the message | GCM authentication tag, verified by the server before accepting the data |
-| Secret never sent over the network | Only the public key and the ML-KEM ciphertext are transmitted |
-| Fresh key per session | A new key pair and a new random IV are generated on every run |
+## 6. Stretch goal: DTLS 1.3 with ML-KEM and ML-DSA
+
+### 6.1 Why a second demo?
+
+`pqcnet` proves that a post-quantum key exchange works on a tiny device. But it is a *custom*
+protocol, and it leaves three gaps:
+
+1. **Nobody is authenticated.** The client has no way to know that the ciphertext it received came
+   from the real server. An attacker sitting on the link could answer the client's HELLO with
+   their own ciphertext and the client would happily encrypt its message to the attacker. The
+   ML-KEM exchange hides the message from someone who only *listens*; it does not stop someone
+   who *impersonates* the server.
+2. **It is not a standard.** Only our own `pqc_server` can talk to our own client. Every detail
+   (message layout, using the shared secret directly as the AES key, one IV per message) was
+   designed by us, and nobody has reviewed it the way a standard protocol is reviewed.
+3. **It is fragile.** There are no retransmissions (if one UDP packet is lost the client waits
+   about 30 s and gives up), no sequence numbers (a recorded DATA packet could be replayed), and
+   only one message can be sent.
+
+The stretch goals of the challenge address exactly this: put the post-quantum key exchange
+inside a **standard DTLS 1.3 handshake**, and add a **post-quantum digital signature (ML-DSA)** so
+that **both sides verify each other's identity**.
+
+### 6.2 What is DTLS 1.3?
+
+**TLS 1.3** (RFC 8446) is the protocol that protects HTTPS. It runs over TCP, which already
+delivers bytes reliably and in order. **DTLS 1.3** (RFC 9147) is the same protocol adapted to run
+over **UDP**, which loses, duplicates and reorders packets. IoT devices often use UDP, which is why
+DTLS is the natural choice here.
+
+DTLS 1.3 gives the connection, in one standard package:
+
+| Feature | What it does | What `pqcnet` did instead |
+|---------|--------------|---------------------------|
+| **Handshake** | Both sides agree on keys, algorithms and identities in a fixed, reviewed sequence | Four custom messages |
+| **Key schedule** | The key exchange result goes through HKDF together with a hash of every handshake message, giving separate keys for each direction and purpose | The ML-KEM shared secret was used directly as the AES key |
+| **Authentication** | Certificates and signatures prove who each side is | None |
+| **Reliability** | Acknowledgements and timers resend lost handshake messages; large messages are split into fragments and reassembled | None: a lost packet means a timeout |
+| **Record protection** | Every message is encrypted and authenticated with an AEAD cipher, with sequence numbers and a replay window | One AES-256-GCM message with a random IV |
+| **Anti-spoofing** | The server can ask the client to prove its address with a cookie | None |
+| **Many messages** | After the handshake, any number of messages can be exchanged under the same keys | One message |
+
+The **key exchange itself is the same idea as in `pqcnet`**. In the TLS 1.3 handshake the client
+puts its ML-KEM public key in the `key_share` extension of its first message (ClientHello), and the
+server answers with the ML-KEM ciphertext in the `key_share` of its reply (ServerHello). That is
+`HELLO` and `CT` from `pqcnet`, in standard clothing.
+
+### 6.3 What is ML-DSA?
+
+**ML-DSA** (Module-Lattice-Based Digital Signature Algorithm, standardized as **FIPS 204**,
+formerly called **Dilithium**) is the post-quantum **digital signature** algorithm. It is the
+signature counterpart of ML-KEM, and both are built on lattice problems that are believed to resist
+quantum computers.
+
+The two algorithms do different jobs:
+
+| | ML-KEM (FIPS 203) | ML-DSA (FIPS 204) |
+|---|-------------------|-------------------|
+| Kind | Key encapsulation: creates a shared secret | Digital signature: signs and verifies |
+| Question it answers | "How do we get a secret key that only we two know?" | "Who is really on the other end?" and "Was this really signed by the owner of this key?" |
+| What the private key does | Opens the ciphertext | Creates a signature |
+| What the public key does | Locks the secret | Checks a signature |
+| Used here for | **Confidentiality** (the traffic keys) | **Authentication** (identities) |
+| Existing classical equivalent it replaces | ECDH / RSA key exchange | ECDSA / RSA signatures |
+
+ML-DSA has three parameter sets. All values are fixed by the standard:
+
+| Parameter set | Public key | Private key | Signature | Security category |
+|---------------|-----------:|------------:|----------:|-------------------|
+| ML-DSA-44 | 1312 B | 2560 B | 2420 B | 2 |
+| **ML-DSA-65** | **1952 B** | **4032 B** | **3309 B** | **3 (the level of ML-KEM-768)** |
+| ML-DSA-87 | 2592 B | 4896 B | 4627 B | 5 |
+
+Compare this with a classical ECDSA P-256 signature, which is only 64 bytes. **Post-quantum
+signatures are about 50 times larger**, which is why certificates and handshakes grow so much (see
+section 7).
+
+An important detail: ML-DSA is used only to **prove identity**. It does not encrypt anything and
+it does not produce the session keys. Those still come from ML-KEM. Because the session keys are
+created fresh for every connection, stealing a long-term ML-DSA key later would let an attacker
+*impersonate* the device in the future, but it would not reveal what was said in past sessions.
+
+### 6.4 How the handshake works
+
+This is the sequence that `dtlsnet` and the wolfSSL server perform. The first two messages travel in
+clear text (and carry the ML-KEM exchange). Everything after the ServerHello is encrypted with
+keys derived from the ML-KEM result.
+
+```
+ RISC-V client (192.168.1.50)                         Server (192.168.1.100)
+
+ ClientHello ----------------------------------------------------------->
+   ML-KEM-768 public key (key_share, 1184 B)
+   supported groups, signature algorithms (incl. ML-DSA)
+                       (optional: HelloRetryRequest with a cookie)
+ <----------------------------------------------------------- ServerHello
+                                ML-KEM-768 ciphertext (key_share, 1088 B)
+              === both sides now hold the same ML-KEM secret and derive handshake keys ===
+ <----------------------------------------------------- EncryptedExtensions
+ <------------------------------------------------------ CertificateRequest   (asks for the client's identity)
+ <------------------------------------------------------------- Certificate   (server's ML-DSA certificate)
+ <------------------------------------------------------- CertificateVerify   (ML-DSA signature over the handshake)
+ <------------------------------------------------------------------ Finished
+   client verifies the server's certificate against the ML-DSA CA
+   client verifies the server's signature  ->  SERVER AUTHENTICATED
+ Certificate -------------------------------------------------------------->   (client's ML-DSA certificate)
+ CertificateVerify -------------------------------------------------------->   (ML-DSA signature, made on the chip)
+ Finished ----------------------------------------------------------------->
+                                  server verifies the client's certificate and signature
+                                                         ->  CLIENT AUTHENTICATED
+              === traffic keys derived; handshake complete ===
+ Application data (encrypted records) <---------------------------------->
+```
+
+What the authentication messages mean:
+
+| Message | Content | What it proves |
+|---------|---------|----------------|
+| **Certificate** | The sender's ML-DSA public key, a name, and a signature by the Certificate Authority (CA) | "This public key belongs to this identity, vouched for by the CA that you trust" |
+| **CertificateVerify** | An ML-DSA signature, made with the sender's private key, over a hash of the whole handshake so far | "I really own the private key that matches that certificate, and I am part of *this* handshake" (it cannot be replayed from another session) |
+| **Finished** | A MAC over the whole handshake | "Nobody changed any handshake message on the way" |
+
+Both directions do this, so the authentication is **mutual**. The server requests it with
+`CertificateRequest` and refuses the connection if the client does not present a valid
+certificate.
+
+### 6.5 What runs where
+
+You do not implement the protocol yourself. wolfSSL does the whole DTLS 1.3 handshake and the
+ML-KEM and ML-DSA mathematics. Our code supplies the device-specific pieces:
+
+| Piece | File | What it does |
+|-------|------|--------------|
+| DTLS client | `stretch/dtls/firmware/dtls_client.c` | The `dtlsnet` command: brings up the network, loads the identity, runs `wolfSSL_connect`, sends the message, prints progress |
+| Network glue | `io_send` / `io_recv` in `dtls_client.c` | wolfSSL asks these two functions to send and receive datagrams; they use LiteX's `udp_send()` and a small queue filled by the UDP receive callback. `io_recv` waits for the timeout that wolfSSL asks for and then reports a timeout, which makes wolfSSL retransmit |
+| Embedded identity | `mldsa_certs.h` (generated from `stretch/dtls/certs/`) | The CA certificate, the client certificate and the client private key as C arrays |
+| Feature switches | `user_settings_dtls.h` | Turns on DTLS 1.3, ML-KEM, ML-DSA, ECC, SHA-384/512 and certificate parsing; turns off legacy algorithms such as 3DES |
+| Operating-system substitutes | `wolf_stubs.c` | Memory allocator (heap in main RAM), `LowResTimer()` seconds counter for DTLS timeouts, and small C library functions the chip lacks |
+| ML-KEM and ML-DSA algorithms | wolfSSL: `wc_mlkem.c`, `wc_mldsa.c` | The post-quantum mathematics, compiled into the firmware |
+| Server | wolfSSL example server, run by `scripts/demo.sh dtls 2` | DTLS 1.3 with `--pqc ML_KEM_768`; its ML-DSA certificate and key; the CA for checking the client |
+
+### 6.6 Certificates and trust on the chip
+
+Identities in a TLS-style protocol are certificates issued by a Certificate Authority (CA). The
+CA's certificate is the **trust anchor**: a device accepts any certificate that the CA has signed.
+
+| Item | Algorithm | Size on the chip |
+|------|-----------|-----------------:|
+| CA certificate (trust anchor) | ML-DSA-87 | 7608 B |
+| Client certificate | ML-DSA-65, signed by the CA | 6973 B |
+| Client private key | ML-DSA-65 | 4098 B |
+
+These sizes follow from FIPS 204. For example the client certificate holds a 1952-byte ML-DSA-65
+public key and a 4627-byte ML-DSA-87 signature from the CA, plus a few hundred bytes of
+certificate fields.
+
+The client is configured to **verify the server** (`WOLFSSL_VERIFY_PEER`) against that CA only. If
+the server presented a classical certificate, or one signed by another CA, the handshake would
+fail. The server is started with the same CA (`-A`) and requires a client certificate, which makes
+the authentication mutual.
+
+### 6.7 The client, step by step
+
+**Narration:**
+"Now the stretch goal. I type `dtlsnet`. The client loads its ML-DSA identity and then runs a real
+DTLS 1.3 handshake. The key exchange is ML-KEM-768, exactly as before, but now it is part of a
+standard protocol. The server proves its identity with an ML-DSA certificate and signature, and the
+client proves its own identity the same way. Only then is the encrypted message sent."
+
+**Explanation:** the console lines of `dtlsnet` map to the protocol like this.
+
+| Console output | Meaning |
+|----------------|---------|
+| `[net] server MAC resolved` | ARP found the server on the link (same as `pqcnet`) |
+| `[1/4] loading ML-DSA identity...` and the three sizes | The CA certificate, the client certificate and the client private key were loaded from the firmware image |
+| `[2/4] key share ML-KEM-768 selected` | The client will offer an ML-KEM-768 key share in its ClientHello |
+| `[3/4] DTLS 1.3 handshake ...` | `wolfSSL_connect` is running: ML-KEM key generation, sending ClientHello, receiving the server's flight, verifying the server's ML-DSA certificate and signature, signing with the client's ML-DSA key, Finished. This is the slow part on the simulated chip |
+| `[net] handshake complete`, `protocol: DTLSv1.3`, `cipher: ...` | The handshake succeeded; the protocol version and the negotiated AEAD cipher suite are shown |
+| `[auth] server certificate verified against the ML-DSA CA` | The server was authenticated (printed only after `wolfSSL_connect` succeeded with verification switched on) |
+| `[auth] client certificate sent, handshake signed with the ML-DSA key` | The client authenticated itself |
+| `[4/4] sending application data: My Password is 1234567` | The message goes out as an encrypted DTLS record |
+| `[net] <- server reply` | The server's encrypted reply was received and decrypted |
+| `SUCCESS: DTLS 1.3 + ML-KEM-768 + mutual ML-DSA authentication complete` | Everything worked |
+
+**Figure :** `dtlsnet` client output.
+![Figure: dtlsnet client output](..logs/docs/dtls_client.png)
+
+### 6.8 The server side
+
+The server is wolfSSL's own example server, started by `scripts/demo.sh dtls 2`:
+
+| Option | Meaning |
+|--------|---------|
+| `-u -v 4` | DTLS (UDP), version 1.3 |
+| `-p 5000` | Same UDP port as `pqcnet` |
+| `--pqc ML_KEM_768` | Offer only the ML-KEM-768 key share |
+| `-c server-cert.pem -k server-key.pem` | The server's ML-DSA certificate and private key |
+| `-A ca-cert.pem` | The CA used to verify the client's certificate; because it is given, a client certificate is required |
+
+The server prints the post-quantum KEM in use, accepts the connection, and shows the decrypted
+message from the client. A successful handshake on the server side means that the client's
+certificate chain and its ML-DSA signature were valid.
+
+**Figure :** the DTLS server terminal.
+![Figure: dtls server output](../logs/docs/dtls_server.png)
+
+### 6.9 What the packet capture shows
+
+The capture (`stretch/dtls/logs/dtls.pcap`) is recorded the same way as for `pqcnet`. In Wireshark
+use the display filter `dtls` to see only the DTLS packets.
+
+| What to look at | What to expect | What it proves |
+|-----------------|----------------|----------------|
+| First client datagram (ClientHello, filter `dtls.handshake.type == 1`) | About 1.4 KB; expand the extensions: `supported_groups` and `key_share` carry the ML-KEM group and a **1184-byte** key share; `signature_algorithms` lists ML-DSA | The key exchange is ML-KEM-768, now inside DTLS |
+| First server datagram (ServerHello) | About 1.2 KB, containing a **1088-byte** key share | The ML-KEM ciphertext, same size as `CT` in `pqcnet` |
+| Everything after the ServerHello | Several more datagrams of about 1.4 KB in each direction, shown as encrypted records | The certificates and ML-DSA signatures. In TLS 1.3 these are encrypted, so the capture shows their *size* but not their content |
+| Application data | Small encrypted records; the filter `frame contains "Password"` matches **0 packets** | The message is protected by the DTLS record layer |
+
+Note that because TLS 1.3 encrypts the certificates, the capture alone cannot show the ML-DSA
+signatures. The evidence for ML-DSA is: the `signature_algorithms` extension in the ClientHello, the
+large encrypted handshake flights, and the fact that the handshake **only succeeds** if the server
+and the client both present certificates signed by the ML-DSA CA.
+
+**Figure :** Wireshark view of the DTLS handshake.
+![Figure: DTLS handshake in Wireshark](../logs/docs/wireshark_dtls.png)
 
 ---
 
+## 7. `pqcnet` versus `dtlsnet`
 
-**Project files:**
+Both commands run on the same chip, over the same link and port, and both use **ML-KEM-768** to
+agree on a secret. They differ in everything around the key exchange.
+
+### 7.1 Side by side
+
+| | `pqcnet` (MVP) | `dtlsnet` (stretch goal) |
+|---|----------------|--------------------------|
+| **Protocol** | Custom: `PQC1` header + 4 messages | Standard DTLS 1.3 (RFC 9147) |
+| **Transport** | UDP | UDP |
+| **Key exchange** | ML-KEM-768, raw public key and ciphertext | ML-KEM-768 inside the TLS 1.3 `key_share` extension |
+| **Authentication** | **None** | **Mutual**: ML-DSA certificates and signatures in both directions |
+| **Protection against an impersonating server** | No | Yes: the server must present a certificate signed by the trusted CA and sign the handshake |
+| **Protection against an impersonating client** | No | Yes: the server requires a valid client certificate |
+| **How the session key is made** | The ML-KEM shared secret **is** the AES key | The ML-KEM secret is mixed by HKDF with a hash of all handshake messages; separate keys per direction |
+| **Message protection** | AES-256-GCM called by our own code, random IV, fixed label as AAD | DTLS record layer: AEAD cipher, sequence numbers, replay window, header protection |
+| **Replay protection** | None in the protocol | Yes (record sequence numbers and a replay window) |
+| **Lost packets** | Not handled: the client gives up after about 30 s | Handled: acknowledgements, timers and retransmission |
+| **Large messages** | Each message must fit one packet (largest is 1189 B) | Large handshake messages are split into fragments and reassembled |
+| **Messages after the handshake** | One | Any number |
+| **Handshake downgrade / tampering** | Not detected | Detected: the `Finished` messages authenticate the whole handshake |
+| **Interoperability** | Only our own `pqc_server` | Any DTLS 1.3 server that supports ML-KEM and ML-DSA |
+| **Who designed the protocol** | Us, for this project | IETF, with years of review |
+| **Server program** | `bin/pqc/pqc_server` | wolfSSL example server |
+| **Post-quantum algorithms** | ML-KEM-768 | ML-KEM-768 **and** ML-DSA (65 for the leaf, 87 for the CA) |
+| **Firmware size** | Smaller | `demo.bin` is 318,440 bytes: the DTLS layer, certificate parsing and ML-DSA are included |
+
+### 7.2 What `dtlsnet` adds
+
+1. **Identity.** The device and the server each prove who they are. This closes the
+   impersonation gap of `pqcnet`.
+2. **A standard, reviewed protocol** with proper key derivation, tamper detection and replay
+   protection, instead of a home-made scheme.
+3. **Robustness on a real network**: retransmission, fragmentation and many messages per session.
+4. **Post-quantum authentication.** Using ML-KEM alone would leave the identity part of the
+   handshake protected only by classical signatures such as ECDSA. A large quantum computer could
+   forge those, so an attacker could impersonate a server in the future. ML-DSA removes that
+   weakness.
+
+### 7.3 What it costs
+
+Post-quantum signatures are large, and everything has to be computed on a very small core. The
+numbers below are **approximate**, derived from the standard sizes; replace them with the values
+measured in your own capture.
+
+| Item | `pqcnet` | `dtlsnet` (approx.) |
+|------|---------:|--------------------:|
+| ML-KEM public key sent | 1184 B | 1184 B (inside the ClientHello, about 1.4 KB) |
+| ML-KEM ciphertext received | 1088 B | 1088 B (inside the ServerHello, about 1.2 KB) |
+| Server certificate | none | about 7 KB |
+| Server signature (CertificateVerify) | none | about 3.3 KB |
+| Client certificate | none | about 7 KB |
+| Client signature (CertificateVerify) | none | about 3.3 KB |
+| **Handshake data in total** | **about 2.3 KB** | **roughly 23 KB, about ten times more** |
+| Public-key operations on the chip | 1 key generation, 1 decapsulation | the same, plus verifying the server's certificate chain (2 ML-DSA verifications), and 1 ML-DSA signature |
+| Time on the simulated chip | about 1.2 s from HELLO to ACK | much longer; the ML-DSA steps dominate (insert your measured time) |
+
+This is the central trade-off of post-quantum security on constrained devices: **ML-KEM is
+moderately heavy, ML-DSA is heavier and much larger on the wire, and authentication needs both
+certificates and signatures in each direction.** The `pqcnet` demo shows the key exchange in its
+simplest form, and the `dtlsnet` demo shows the realistic cost of using it with authentication
+and in a standard protocol.
+
+### 7.4 Which one answers which requirement
+
+| Challenge item | Covered by |
+|----------------|------------|
+| MVP 1: client-server over UDP | `pqcnet`, and also `dtlsnet` |
+| MVP 2: post-quantum KEM from wolfSSL | `pqcnet`, and also `dtlsnet` |
+| MVP 3: shared secret used to encrypt a message with AES and decrypt it on the server | `pqcnet` (AES-256-GCM in our own code) |
+| MVP 4: packet capture proving the key exchange | `pqcnet` (section 5), and `dtlsnet` (section 6.9) |
+| Stretch: implement over DTLS 1.3 | `dtlsnet` |
+| Stretch: mutual authentication with a PQC signature (ML-DSA) | `dtlsnet` |
+
+---
+
+## 8. Security summary
+
+| Property | `pqcnet` | `dtlsnet` |
+|----------|----------|-----------|
+| Quantum-resistant key exchange | ML-KEM-768 (lattice-based, FIPS 203) | ML-KEM-768 in the DTLS 1.3 handshake |
+| Quantum-resistant authentication | Not provided | ML-DSA certificates and signatures (FIPS 204), both directions |
+| Confidentiality of the message | AES-256-GCM, ML-KEM secret as the key | AEAD record protection with keys derived from the ML-KEM secret |
+| Integrity and authenticity of the message | GCM authentication tag, checked by the server | AEAD tag per record, plus `Finished` messages covering the whole handshake |
+| Secret never sent over the network | Only the public key and the ciphertext are transmitted | Same |
+| Fresh key per session | New key pair and new random IV on every run | New ML-KEM key pair on every handshake; new traffic keys |
+| Impersonation by an active attacker | **Possible** | Prevented by certificate checks (see limitations below) |
+| Replay of recorded messages | Not prevented by the protocol | Prevented by sequence numbers and a replay window |
+| Lost or reordered packets | Not handled | Handled by DTLS |
+
+## 9. Limitations (honest notes)
+
+- **Test certificates.** The demo uses wolfSSL's public **test** certificates and keys. They are
+  published, so they prove nothing about a real identity. A real deployment needs its own CA and a
+  separate certificate and private key for every device.
+- **One shared identity.** The server and the client use the same demo certificate and key. The
+  protocol steps and the verification are real, but the two sides do not have different identities.
+- **No date checking on the chip.** The bare-metal chip has no clock, so certificate validity dates
+  are not checked (`NO_ASN_TIME`). A real device would need a trustworthy time source or another way
+  to detect expired certificates. There is also no revocation checking.
+- **No server name check.** The client checks that the server's certificate was signed by the
+  trusted CA, but it does not compare the certificate's name with an expected server name. A
+  production client would also pin or check the expected identity.
+- **ML-KEM on its own.** The key exchange uses ML-KEM-768 alone. Many real deployments combine a
+  post-quantum and a classical key exchange ("hybrid") so that security does not depend on a new
+  algorithm alone.
+- **The server is an example program.** wolfSSL's example server is meant for testing, not for
+  production use.
+- **Simulated speed.** The simulated chip runs at about 1 MHz without any hardware acceleration, so
+  the ML-DSA operations are slow. A real microcontroller at tens or hundreds of MHz, with or without
+  crypto acceleration, would be considerably faster.
+
+---
+
+## 10. Project files
 
 | File | Purpose |
 |------|---------|
-| `firmware/pqc_client.c` | IoT client firmware |
-| `pqc_server.c` | Host server |
+| `firmware/pqc_client.c` | `pqcnet`: the MVP IoT client |
+| `pqc_server.c` | Host server for `pqcnet` |
 | `firmware/helloc.c` | Standalone on-device KEM + AES-GCM self-test |
 | `firmware/user_settings.h`, `Makefile`, `wolf_stubs.c`, `main.c` | Bare-metal build and integration |
-| `logs/` | Console logs, packet capture, screenshots |
+| `stretch/dtls/firmware/dtls_client.c` | `dtlsnet`: the DTLS 1.3 + ML-KEM + ML-DSA client |
+| `stretch/dtls/firmware/user_settings_dtls.h` | wolfSSL feature switches for the DTLS build |
+| `stretch/dtls/firmware/gen_mldsa_header.py`, `mldsa_certs.h` | Turns the certificates into C arrays embedded in the firmware |
+| `stretch/dtls/certs/` | ML-DSA CA, server and client certificates and keys (public test files) |
+| `scripts/build_variant.sh`, `make_bins.sh`, `demo.sh` | Build both firmware images and start the three demo terminals |
+| `bin/pqc/`, `bin/dtls/` | Finished firmware images, build logs and host servers |
+| `logs/pqc/`, `stretch/dtls/logs/` | Console logs, packet captures and screenshots |
 | `README.md` | Setup and run instructions |
 
 **Figure :** The directory tree
 ![Figure 1: Tree](../logs/docs/directory_tree.png)
+![Figure 1: Tree](../logs/docs/directory_tree_dtls.png)

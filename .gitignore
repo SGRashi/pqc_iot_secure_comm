@@ -21,8 +21,6 @@ env/
 *.crt
 .env
 
-# Documentation screenshots
-/logs/docs/*.png
 
 /pqc_server
 /server.log
