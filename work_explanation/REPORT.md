@@ -427,7 +427,7 @@ client proves its own identity the same way. Only then is the encrypted message 
 | `SUCCESS: DTLS 1.3 + ML-KEM-768 + mutual ML-DSA authentication complete` | Everything worked |
 
 **Figure :** `dtlsnet` client output.
-![Figure: dtlsnet client output](..logs/docs/dtls_client.png)
+![Figure: dtlsnet client output](../logs/docs/dtls_client.png)
 
 ### 6.8 The server side
 
